@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exportador JSON</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="container">
+    <header>
+        <div>
+            <p class="eyebrow">INTEGRAÇÃO</p>
+            <h1>Exportador JSON</h1>
+            <p class="sub">MariaDB → Spring Boot → pessoas.json</p>
+        </div>
+        <span id="statusBadge" class="badge">Carregando...</span>
+    </header>
+
+    <section class="card overview">
+        <div class="metric"><span>Última execução</span><strong id="ultimaExecucao">—</strong></div>
+        <div class="metric"><span>Próxima execução</span><strong id="proximaExecucao">—</strong></div>
+        <div class="metric"><span>Último resultado</span><strong id="ultimoResultado">—</strong></div>
+        <div class="metric"><span>Registros</span><strong id="quantidade">—</strong></div>
+        <button id="btnExecutar" class="primary">Rodar agora</button>
+        <p id="execucaoMensagem" class="message"></p>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <div><p class="eyebrow">AUTOMAÇÃO</p><h2>Agendamento</h2></div>
+            <label class="switch-row">
+                <span>Ativo</span>
+                <input id="ativo" type="checkbox">
+            </label>
+        </div>
+
+        <div class="form-grid">
+            <label>Frequência
+                <select id="tipoFrequencia">
+                    <option value="HORAS">A cada X horas</option>
+                    <option value="DIAS">A cada X dias</option>
+                    <option value="MENSAL">Uma vez por mês</option>
+                </select>
+            </label>
+
+            <label id="grupoIntervalo">Intervalo
+                <input id="intervalo" type="number" min="1" value="1">
+            </label>
+
+            <label id="grupoHorario">Horário
+                <input id="horario" type="time" value="08:00">
+            </label>
+
+            <label id="grupoDiaMes">Dia do mês
+                <input id="diaMes" type="number" min="1" max="31" value="1">
+            </label>
+        </div>
+
+        <div class="actions">
+            <button id="btnSalvar" class="secondary">Salvar configuração</button>
+            <span id="configMensagem" class="message"></span>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title"><div><p class="eyebrow">AUDITORIA</p><h2>Histórico</h2></div></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Data</th><th>Origem</th><th>Status</th><th>Registros</th><th>Mensagem</th></tr></thead>
+                <tbody id="historicoBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>
